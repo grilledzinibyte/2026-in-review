@@ -253,7 +253,8 @@ body::after{content:"";position:fixed;inset:0;z-index:99;pointer-events:none;bac
 .plate button:disabled{color:#f6ecda73;cursor:default}
 .machine{width:220px}
 .plaque{width:158px;margin:0 auto 14px;aspect-ratio:1000/804;display:grid;align-content:center;text-align:center;background:url(img/plaque.webp) center/100% 100%;color:#1d1917;font:700 16px/1.15 var(--type);white-space:nowrap;text-transform:uppercase;text-shadow:0 1px 0 #fff9;filter:drop-shadow(0 4px 4px #2a050699)}
-.plaque b{font-size:19px;line-height:1}
+.plaque b{font-size:19px;line-height:1;height:1em}
+.plaque svg{display:block;width:.845em;height:.998em;margin:-1px auto 0;overflow:visible;fill:currentColor;stroke:currentColor;stroke-width:56px;filter:drop-shadow(0 1px 0 #fff9)}
 .slot{position:relative;width:220px;aspect-ratio:700/1735;background:url(img/slot.webp) center/100% 100%;filter:drop-shadow(0 7px 9px #2a0506aa)}
 .slot>div{position:absolute;inset:7.4% 15% 5.4%;background:linear-gradient(90deg,#0007,#0000 26% 74%,#0007),linear-gradient(#000a,#0000 24%);overflow:hidden;display:flex;justify-content:center;align-items:flex-end}
 .slot .strip{zoom:.84;margin-bottom:8px}
@@ -720,7 +721,7 @@ P.work = () => {
 /* 3. moments: 네컷사진 3장 */
 P.moments = me => {
   const label = i => `${MON[i * 4]} – ${MON[i * 4 + 3]}`;
-  main.innerHTML = `<section class="moments wrap"><div class="booth"><div><h1>Caught on <i>Camera</i></h1><div class="plate">${[0, 1, 2].map(i => `<button data-i="${i}">${label(i)}</button>`).join('')}</div><p id="say" role="status"></p></div><div class="machine"><p class="plaque">Photos<br>delivered here<br>in 4 minutes<b aria-hidden="true">⬇</b></p><div class="slot"><div></div></div></div><div id="got"><img src="${IMG(`c_camera.webp`)}" alt=""></div></div></section>`;
+  main.innerHTML = `<section class="moments wrap"><div class="booth"><div><h1>Caught on <i>Camera</i></h1><div class="plate">${[0, 1, 2].map(i => `<button data-i="${i}">${label(i)}</button>`).join('')}</div><p id="say" role="status"></p></div><div class="machine"><p class="plaque">Photos<br>delivered here<br>in 4 minutes<b aria-hidden="true"><svg viewBox="75 -864 845 998"><path d="M920-292 498 134 75-292H311V-864H685V-292Z"/></svg></b></p><div class="slot"><div></div></div></div><div id="got"><img src="${IMG(`c_camera.webp`)}" alt=""></div></div></section>`;
   const strip = i => {
     const s = document.createElement('div'); s.className = 'strip';
     s.innerHTML = D.moments.slice(i * 4, i * 4 + 4).map((m, j) => `<button class="f" aria-label="Enlarge ${MON[i * 4 + j]}">${pic(m.photo, i * 4 + j, MON[i * 4 + j])}${m.first ? '<em>first</em>' : ''}</button>`).join('') + `<b>${label(i)}</b>`;
